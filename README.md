@@ -10,6 +10,7 @@
 | AI 응답 (왕복 중간값) | 약 0.14초 | 약 0.08초 |
 | 한국어로 실시간 지시, 조작법 자동 읽기 | O | O |
 | 테스트 목록 실행, 결함 판정, 리포트 | O | 아직 없음 |
+| 게임 PC 화면을 직접 보려면 | 맥 화면 그대로 | Amazon DCV → https://localhost:8443 |
 | 실행 | `./start.sh` → http://localhost:7788 | `windows/start.sh` → http://localhost:7799 |
 
 **역할은 이렇게 나뉜다.** 실시간 플레이는 [Lumine 2](https://github.com/LumineResearch/Lumine2)(게임 전용 9B 모델, H100에서 실행)가 전부 한다. Claude(Amazon Bedrock)는 시작 전에 조작법을 읽고 한국어 지시를 번역한다. QA 테스트와 턴제 게임은 Claude가 화면을 보고 직접 조작하고 판정한다.
@@ -75,6 +76,20 @@
 4. **플레이.** Lumine 2 공식 클라이언트의 반복 구조를 수정하지 않고 쓴다. 바깥에서 지시문만 갈아 끼운다. 실제 게임 커서(공격, 줍기 모양)가 모델에게 보인다.
 5. **안전장치.** `AI가 절대 누르지 않을 키`는 모델이 눌러도 게임에 전달하지 않는다. 기본값은 채팅 키와 가방 키다. 시험 중에 모델이 가방을 열고 아이템을 버린 적이 있다. "가방 열어"처럼 직접 말하면 그 지시 동안만 풀리고, 채팅 키는 풀리지 않는다. 마우스로 단추를 누르는 것까지는 막지 못한다. 대시보드와 연결이 끊기면 키를 놓고 멈춘다.
 
+### 원격 화면: Amazon DCV
+
+윈도우 PC에는 모니터가 없으므로, 사람은 [Amazon DCV](https://aws.amazon.com/hpc/dcv/)로 그 화면을 보고 만진다. EC2에서는 DCV 요금이 따로 없다.
+
+```
+맥 브라우저 https://localhost:8443 ── SSM 터널 ── 윈도우 PC의 DCV 서버 ── 윈도우 바탕화면
+```
+
+- **쓰는 때**: 윈도우 로그인, 게임 설치와 로그인, 게임 설정, 캐릭터를 시작할 곳에 세우기. 평소 지시와 구경은 대시보드(7799)로 한다.
+- **AI와는 관계없다.** Lumine 2는 DCV가 보내는 화면이 아니라 PC 안에서 직접 캡처한 화면을 본다. DCV 화질이나 끊김은 AI의 플레이에 영향을 주지 않는다.
+- **화면은 1920×1080으로 맞춘다.** 모델이 그 크기로 배웠다. 브라우저 창 크기에 따라 해상도가 바뀌지 않게 설정하지만, 처음 접속했을 때 1280×800으로 뜬 적이 있다. 그러면 PC에서 `dcv set-display-layout --session console 1920x1080+0+0`을 실행한다.
+- **플레이 중에는 DCV에서 마우스와 키보드를 만지지 않는다.** AI와 같은 커서를 쓴다.
+- 인증서를 PC가 스스로 만들어서 브라우저가 경고를 띄운다. 비밀번호는 `windows.py password`로 꺼낸다. DCV 포트는 인터넷에 열려 있지 않다.
+
 ---
 
 ## 설치
@@ -93,7 +108,7 @@ uv run python ../infra/lumine.py tunnel    # 맥 버전이 쓰는 터널. 켜 �
 ```sh
 uv run python ../infra/windows.py up       # 윈도우 PC. GPU 서버와 같은 네트워크에 만든다
 uv run python ../infra/windows.py password # Administrator 비밀번호
-uv run python ../infra/windows.py tunnel   # https://localhost:8443 에서 로그인하고 게임 설치
+uv run python ../infra/windows.py tunnel   # DCV 원격 화면. https://localhost:8443 에서 로그인하고 게임 설치
 ../windows/start.sh                        # http://localhost:7799
 ```
 
