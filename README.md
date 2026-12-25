@@ -21,9 +21,9 @@
 
 ## 맥 버전
 
-![맥 버전 아키텍처](docs/img/architecture-mac.png)
+![맥 버전 전체 구조](docs/img/mac-1.png)
 
-(원본: [docs/architecture-mac.html](docs/architecture-mac.html))
+(그림 원본: [docs/architecture-mac.html](docs/architecture-mac.html))
 
 ![맥 버전 화면](docs/img/mac-dashboard.jpg)
 
@@ -37,9 +37,17 @@
 4. **바꾸기.** 도는 중에 또 말하면 목표가 바뀌고 모델이 그 자리에서 다시 생각한다. "멈춰"는 번역을 거치지 않는다.
 5. **기록.** 1초마다 화면, 지시, 모델의 생각, 누른 키를 `runs/commands/`에 남긴다.
 
+![지시 한 번이 지나가는 순서](docs/img/mac-2.png)
+
+![0.2초 한 주기](docs/img/mac-3.png)
+
+![모델에게 가는 것과 돌아오는 것](docs/img/mac-4.png)
+
 입력창 옆 **지휘관**을 켜면 Claude가 지켜보다가 막혔을 때 지시를 바꾸고 메뉴를 대신 누른다. 기본은 꺼짐이다. 자주 끼어들수록 모델의 최근 기억이 지워져 더 못했다.
 
 ### QA 테스트
+
+![QA 테스트 흐름](docs/img/mac-5.png)
 
 ![QA 리포트](docs/img/qa-report.jpg)
 
@@ -60,9 +68,9 @@
 
 ## 윈도우 버전
 
-![윈도우 버전 아키텍처](docs/img/architecture-windows.png)
+![윈도우 버전 전체 구조](docs/img/win-1.png)
 
-(원본: [docs/architecture-windows.html](docs/architecture-windows.html))
+(그림 원본: [docs/architecture-windows.html](docs/architecture-windows.html))
 
 ![윈도우 버전 화면](docs/img/windows-dashboard.jpg)
 
@@ -75,6 +83,14 @@
 3. **조작법 읽기와 지시.** 맥 버전과 같다. 읽은 설명 창은 사진으로 저장해 나중에 대조할 수 있다. 칸이 하나라도 바뀌면 전부 다시 읽는다.
 4. **플레이.** Lumine 2 공식 클라이언트의 반복 구조를 수정하지 않고 쓴다. 바깥에서 지시문만 갈아 끼운다. 실제 게임 커서(공격, 줍기 모양)가 모델에게 보인다.
 5. **안전장치.** `AI가 절대 누르지 않을 키`는 모델이 눌러도 게임에 전달하지 않는다. 기본값은 채팅 키와 가방 키다. 시험 중에 모델이 가방을 열고 아이템을 버린 적이 있다. "가방 열어"처럼 직접 말하면 그 지시 동안만 풀리고, 채팅 키는 풀리지 않는다. 마우스로 단추를 누르는 것까지는 막지 못한다. 대시보드와 연결이 끊기면 키를 놓고 멈춘다.
+
+![지시 한 번이 지나가는 순서](docs/img/win-2.png)
+
+![조작법을 스스로 읽는 과정](docs/img/win-3.png)
+
+![열려 있는 통로](docs/img/win-4.png)
+
+![맥 버전과 다른 점](docs/img/win-5.png)
 
 ### 원격 화면: Amazon DCV
 
