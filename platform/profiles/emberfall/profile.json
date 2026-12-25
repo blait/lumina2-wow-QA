@@ -1,0 +1,209 @@
+{
+ "name": "EMBERFALL",
+ "app": "../game/EMBERFALL.app",
+ "bundle": "dev.emberfall.game",
+ "restart": true,
+ "input": "background",
+ "controls": "좌클릭 땅=이동, 적=죽을 때까지 자동 공격, 아이템·상자·상인·성소=걸어가서 상호작용. 우클릭=화염구(커서 방향). 키: 1 회오리 베기, 2 도약 강타, 3 서리 폭발, space 구르기, q 생명력 물약, e 마나 물약, i 가방, c 능력치, m 지도(지역을 클릭하면 걸어감), escape 창 닫기/메뉴. 카메라는 주인공을 따라가며 주인공은 항상 화면 가운데 있다. 미니맵(오른쪽 위): 초록=나, 빨강=적, 보라=상인, 파랑=성소, 주황=보스. 상인은 성소의 왼쪽 위에 있다.",
+ "builds": [
+  {
+   "id": "stable",
+   "label": "1.0.0 안정",
+   "args": [
+    "-build",
+    "stable"
+   ]
+  },
+  {
+   "id": "rc",
+   "label": "1.1.0-rc1 (결함 주입)",
+   "args": [
+    "-build",
+    "rc"
+   ]
+  },
+  {
+   "id": "rc2",
+   "label": "1.1.0-rc2 (다른 결함 주입)",
+   "args": [
+    "-build",
+    "rc2"
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "id": "title",
+   "desc": "타이틀 화면",
+   "args": []
+  },
+  {
+   "id": "start",
+   "desc": "새 게임 직후. 성소에 있고 던전 전체에 적이 배치됨",
+   "args": [
+    "-preset",
+    "start"
+   ]
+  },
+  {
+   "id": "sanctuary",
+   "desc": "새 게임 직후이며 적이 전혀 없음",
+   "args": [
+    "-preset",
+    "sanctuary"
+   ]
+  },
+  {
+   "id": "duel",
+   "desc": "납골당, 해골 전사 1마리가 덤벼듦",
+   "args": [
+    "-preset",
+    "duel"
+   ]
+  },
+  {
+   "id": "combat",
+   "desc": "납골당, 해골 전사 3마리가 덤벼듦",
+   "args": [
+    "-preset",
+    "combat"
+   ]
+  },
+  {
+   "id": "horde",
+   "desc": "레벨 8 주인공이 적 12마리에게 둘러싸임, 물약 10개씩",
+   "args": [
+    "-preset",
+    "horde"
+   ]
+  },
+  {
+   "id": "archers",
+   "desc": "납골당, 해골 궁수 3마리",
+   "args": [
+    "-preset",
+    "archers"
+   ]
+  },
+  {
+   "id": "loot",
+   "desc": "적 없음. 주인공 주변 바닥에 금화 25, 희귀 무기, 마법 갑옷, 생명력 물약",
+   "args": [
+    "-preset",
+    "loot"
+   ]
+  },
+  {
+   "id": "chest",
+   "desc": "적 없음. 열지 않은 보물 상자가 가까이 있음",
+   "args": [
+    "-preset",
+    "chest"
+   ]
+  },
+  {
+   "id": "gate",
+   "desc": "적 없음. 닫힌 군주의 문 앞",
+   "args": [
+    "-preset",
+    "gate"
+   ]
+  },
+  {
+   "id": "boss",
+   "desc": "레벨 8 주인공이 보스와 마주함, 보스 체력 가득",
+   "args": [
+    "-preset",
+    "boss"
+   ]
+  },
+  {
+   "id": "boss_half",
+   "desc": "위와 같고 보스 체력이 절반보다 조금 많음",
+   "args": [
+    "-preset",
+    "boss_half"
+   ]
+  },
+  {
+   "id": "boss_weak",
+   "desc": "위와 같고 보스가 거의 죽기 직전",
+   "args": [
+    "-preset",
+    "boss_weak"
+   ]
+  },
+  {
+   "id": "lowhp",
+   "desc": "적 없음, 생명력 30%",
+   "args": [
+    "-preset",
+    "lowhp"
+   ]
+  },
+  {
+   "id": "lowmana",
+   "desc": "적 없음, 마나 5%",
+   "args": [
+    "-preset",
+    "lowmana"
+   ]
+  },
+  {
+   "id": "poor",
+   "desc": "적 없음, 골드 10",
+   "args": [
+    "-preset",
+    "poor"
+   ]
+  },
+  {
+   "id": "nopotion",
+   "desc": "적 없음, 생명력 50%, 생명력 물약 0개",
+   "args": [
+    "-preset",
+    "nopotion"
+   ]
+  },
+  {
+   "id": "nearlevel",
+   "desc": "레벨 1 경험치 99/100, 해골 전사 1마리",
+   "args": [
+    "-preset",
+    "nearlevel"
+   ]
+  },
+  {
+   "id": "quest9",
+   "desc": "해골 9마리를 이미 처치한 상태, 해골 전사 1마리",
+   "args": [
+    "-preset",
+    "quest9"
+   ]
+  },
+  {
+   "id": "statpoints",
+   "desc": "레벨 2, 능력치 포인트 5 보유",
+   "args": [
+    "-preset",
+    "statpoints"
+   ]
+  },
+  {
+   "id": "bag",
+   "desc": "적 없음. 가방에 희귀 무기와 마법 갑옷",
+   "args": [
+    "-preset",
+    "bag"
+   ]
+  },
+  {
+   "id": "dying",
+   "desc": "생명력 10%, 물약 0개, 골드 100, 적 12마리 (가만히 있으면 곧 죽음)",
+   "args": [
+    "-preset",
+    "dying"
+   ]
+  }
+ ]
+}

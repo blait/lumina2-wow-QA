@@ -1,0 +1,14 @@
+[project]
+name = "emberqa"
+version = "0.1.0"
+description = "Natural-language game QA platform driven by the Freefall computer-use engine"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "freefall @ git+https://github.com/walidboulanouar/freefall@6a7010af3c87d09f957bacc6fd3065de3920a9f0",
+  "anthropic[bedrock]",
+  "pillow",
+  "numpy",
+  "websockets>=15.0.1",
+]
+[tool.uv]
+package = false

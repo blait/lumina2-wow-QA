@@ -1,0 +1,17 @@
+let ac, master;
+export function initAudio() { if (ac) return; try { ac = new AudioContext(); master = ac.createGain(); master.gain.value = .35; master.connect(ac.destination); drone(); } catch { } }
+export const setMute = m => { if (master) master.gain.value = m ? 0 : .35; };
+function env(g, t, a, d, v) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
+function noise(d, f, q, v, type = 'bandpass', sweep = 1) { const t = ac.currentTime, n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * d, ac.sampleRate), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; n.buffer = b; const fl = ac.createBiquadFilter(); fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, t); fl.frequency.exponentialRampToValueAtTime(Math.max(40, f * sweep), t + d); const g = ac.createGain(); env(g, t, .005, d, v); n.connect(fl).connect(g).connect(master); n.start(); }
+function tone(f, d, v, type = 'sine', to = f) { const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d); env(g, t, .006, d, v); o.connect(g).connect(master); o.start(); o.stop(t + d + .1); }
+function drone() { for (const [f, v] of [[55, .05], [55.4, .05], [82.4, .025], [110.3, .012]]) { const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = f; g.gain.value = v; l.frequency.value = .05 + f / 2000; lg.gain.value = v * .6; l.connect(lg).connect(g.gain); const fl = ac.createBiquadFilter(); fl.frequency.value = 260; o.connect(fl).connect(g).connect(master); o.start(); l.start(); } }
+const S = {
+  swing: () => noise(.18, 900, .8, .35, 'bandpass', 2.4), hit: () => { noise(.12, 1800, .6, .5); tone(150, .12, .4, 'triangle', 60); }, crit: () => { noise(.2, 2600, .5, .7); tone(220, .2, .5, 'square', 50); },
+  bone: () => { noise(.25, 2400, 2, .4, 'bandpass', .4); tone(420, .08, .15, 'square', 180); }, flesh: () => noise(.25, 500, 1, .6, 'lowpass', .4), boss: () => tone(70, .9, .6, 'sawtooth', 34),
+  hurt: () => { tone(190, .18, .35, 'sawtooth', 90); noise(.1, 700, 1, .3); }, fire: () => noise(.45, 500, .6, .5, 'lowpass', 3), boom: () => { noise(.6, 900, .4, .8, 'lowpass', .1); tone(90, .5, .6, 'sine', 32); },
+  nova: () => { noise(.7, 4200, 2, .35, 'bandpass', .5); tone(880, .5, .15, 'sine', 1760); }, whirl: () => noise(.5, 700, .7, .4, 'bandpass', 1.8), gold: () => { tone(1400, .08, .15, 'square'); setTimeout(() => tone(1900, .12, .13, 'square'), 60); },
+  item: () => tone(620, .16, .2, 'triangle', 930), potion: () => { tone(300, .1, .3, 'sine', 600); setTimeout(() => tone(420, .14, .3, 'sine', 800), 90); }, level: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, .5, .25, 'triangle'), i * 100)),
+  ui: () => tone(500, .05, .12, 'square', 420), deny: () => tone(140, .18, .25, 'square', 110), gate: () => noise(1.8, 160, .7, .9, 'lowpass', .6), death: () => tone(220, 1.6, .5, 'sawtooth', 40), chest: () => { noise(.4, 300, 1, .5, 'lowpass', 2); S.item(); }, step: () => noise(.05, 260, 1, .08, 'lowpass', .7),
+};
+let last = {};
+export function sfx(n) { if (!ac || !S[n]) return; const t = performance.now(); if (t - (last[n] || 0) < 45) return; last[n] = t; try { S[n](); } catch { } }

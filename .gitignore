@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+game/dist/
+runs/
+.DS_Store
+game/EMBERFALL.app/
+platform/bridge/wincap
+infra/.lumine-region
+windows/games/*-slots/

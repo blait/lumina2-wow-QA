@@ -1,0 +1,11 @@
+{
+ "name": "체스 (macOS 기본 앱)",
+ "app": "/System/Applications/Chess.app",
+ "bundle": "com.apple.Chess",
+ "restart": true,
+ "input": "foreground",
+ "controls": "말을 목적지 칸으로 드래그해 둔다(drag). 사람은 흰색(아래쪽), 컴퓨터는 검은색. 흰색이 두면 컴퓨터가 몇 초 안에 응수한다. 앱을 켜면 바로 둘 수 있는 새 판이 나온다. cmd+z 는 수 무르기.",
+ "builds": [],
+ "presets": [],
+ "pace": "turn"
+}

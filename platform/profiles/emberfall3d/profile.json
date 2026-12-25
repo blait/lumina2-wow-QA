@@ -1,0 +1,116 @@
+{
+ "name": "EMBERFALL 3인칭 (시험장)",
+ "app": "../game/EMBERFALL.app",
+ "bundle": "dev.emberfall.game",
+ "restart": true,
+ "input": "background",
+ "pace": "realtime",
+ "controls": "W/S 앞뒤 이동, A/D 좌우 회전, Q/E 옆걸음. Tab 가까운 적 대상 선택. 1 자동 공격(근접), 2 화염구(원거리, 마나), 3 회오리 베기, 4 서리 폭발, 5 생명력 물약, 6 마나 물약, F 가까운 전리품 줍기, space 구르기, i 가방, c 능력치, m 지도, escape 메뉴. 금화는 가까이 가면 자동으로 줍는다. 땅을 클릭해도 이동하지 않는다.",
+ "builds": [
+  {
+   "id": "stable",
+   "label": "1.0.0 안정",
+   "args": [
+    "-view",
+    "third",
+    "-build",
+    "stable"
+   ]
+  },
+  {
+   "id": "rc2",
+   "label": "1.1.0-rc2 (결함 주입)",
+   "args": [
+    "-view",
+    "third",
+    "-build",
+    "rc2"
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "id": "field",
+   "desc": "납골당 입구, 레벨 4, 물약 8개씩, 앞에 해골과 구울 무리가 흩어져 있음",
+   "args": [
+    "-preset",
+    "field"
+   ]
+  }
+ ],
+ "combat": true,
+ "hud": {
+  "player_hp": [
+   0.19765625,
+   0.7433510638297872,
+   0.1625,
+   0.018617021276595744
+  ],
+  "player_mp": [
+   0.19765625,
+   0.7686170212765957,
+   0.1625,
+   0.018617021276595744
+  ],
+  "target_hp": [
+   0.62578125,
+   0.7686170212765957,
+   0.1625,
+   0.018617021276595744
+  ],
+  "target_selected": true,
+  "plate_colors": [
+   "red",
+   "yellow"
+  ],
+  "target_dead": false,
+  "selected_mark": "yellow",
+  "keys": {
+   "target": "tab",
+   "attack": [
+    {
+     "key": "2",
+     "kind": "ranged",
+     "cooldown": 3,
+     "cast": 0
+    },
+    {
+     "key": "1",
+     "kind": "melee",
+     "cooldown": 0,
+     "cast": 0
+    },
+    {
+     "key": "3",
+     "kind": "area",
+     "cooldown": 6,
+     "cast": 0
+    },
+    {
+     "key": "4",
+     "kind": "area",
+     "cooldown": 10,
+     "cast": 0
+    }
+   ],
+   "heal": "5",
+   "mana": "6",
+   "loot": "f",
+   "forward": "w",
+   "back": "s",
+   "turn_left": "a",
+   "turn_right": "d",
+   "jump": null
+  },
+  "shape": 1.7
+ },
+ "play_name": "EMBERFALL (third-person action RPG with World of Warcraft style controls)",
+ "play_controls": "Movement\nMove forward: W\nMove backward: S\nTurn left: A\nTurn right: D\nStrafe left: Q\nStrafe right: E\nDodge roll: Space\n\nCombat\nSelect the nearest enemy: Tab\nMelee auto attack on the selected enemy: One\nFireball, ranged, costs mana: Two\nWhirlwind, hits enemies around you: Three\nFrost nova: Four\nDrink health potion: Five\nDrink mana potion: Six\nPick up the nearest loot: F\n\nMenus\nOpen inventory: I\nOpen character stats: C\nOpen map: M\nClose window or open menu: Esc",
+ "heal": {
+  "key": "5",
+  "below": 0.4,
+  "every": 8,
+  "cast": 0
+ },
+ "play_guide": "Red bars over heads are enemies; the selected one has a yellow frame and a red ring on the ground. \"대상이 없습니다\" means nothing is selected: press Tab. \"대상을 바라봐야 합니다\" means turn towards the enemy. \"너무 멀리 있습니다\" means walk closer. The minimap at the top right shows enemies as red dots and you as the arrow in the middle. The auto attack (One) goes on by itself after one press; Three hits everything around you. After death a button brings you back to the shrine at the west; the enemies are east of it. Coins are picked up by walking over them."
+}
